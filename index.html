@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Surpresa pra minha Princesa ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .container {
+        max-width: 500px;
+        z-index: 2;
+    }
+
+    button {
+        padding: 15px 25px;
+        border: none;
+        border-radius: 10px;
+        background-color: white;
+        color: #ff4b7d;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    #mensagem {
+        display: none;
+        margin-top: 20px;
+        font-size: 20px;
+        animation: fadeIn 2s;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    .heart {
+        position: absolute;
+        color: white;
+        font-size: 20px;
+        animation: subir 5s linear infinite;
+    }
+
+    @keyframes subir {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+
+    /* Fotos laterais */
+    .foto-esquerda, .foto-direita {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 200px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .foto-esquerda {
+        left: 20px;
+    }
+
+    .foto-direita {
+        right: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Fotos -->
+<img src="foto1.jpeg" class="foto-esquerda">
+<img src="foto 2.jpeg" class="foto-direita">
+
+<div class="container">
+    <h1>Oi Minha Polaquinha ❤️</h1>
+    <p>Essa é uma surpresa pra ti...</p>
+
+    <button onclick="mostrarMensagem()">Clica aqui 😍</button>
+
+    <div id="mensagem">
+        <p>Minha Rafa, nhuam sei como dizer o quão bem vc mi faz,
+        serio sinto uma felicidadi tao grandi quao estou com vc,
+        e ainda acho incrivel como vc consegue mudar meu dia com uma simples
+        mensagem de Bom Dia, de uma simples conversa um simples abraço,
+        prometo que as coisas não vão se repetir, não vou mais ti deixar
+        mal ou voltar pra aquele lugar que nos fez muitu mal, não tenho duvidas
+        que é a mulher da minha vida quem eu prometo cuidar, amar, respeitar
+        e sempre sempre ti mimar, sei que ja deve ta cansada di ouvir issu,
+        mas di verdadi eu prometu di coração que vou ti cuidar, nunca mais vou soltar
+        sua mão e que vamos enfrentar todas as fases da vida juntos, por que juntos fica
+        mais leve e fácil você é o meu tudu a minha Polaquinha, a minha Princesa,
+        a minha Mulher.💖</p>
+
+        <p>Eu Ti Amuuuuuuuuuu Mil Milhões Minha Vida💖</p>
+    </div>
+</div>
+
+<script>
+function mostrarMensagem() {
+    document.getElementById("mensagem").style.display = "block";
+}
+
+function criarCoracao() {
+    const coracao = document.createElement("div");
+    coracao.classList.add("heart");
+    coracao.innerHTML = "❤️";
+
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.fontSize = (Math.random() * 60 + 50) + "px";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => {
+        coracao.remove();
+    }, 5000);
+}
+
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
